@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'dist');
-const SITE = (process.env.PUBLIC_URL || 'https://tadqeeq.elcdt.com').replace(/\/$/, '');
+const SITE = (process.env.PUBLIC_URL || 'https://global-proof.elcdt.com').replace(/\/$/, '');
 const WHATSAPP = '963934618750';
 const YEAR = new Date().getFullYear();
 
