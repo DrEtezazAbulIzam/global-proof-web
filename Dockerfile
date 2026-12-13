@@ -23,14 +23,14 @@ RUN node build.mjs
 # ---- 3. model bundle, checked against its SHA256SUMS
 FROM alpine:3.20 AS models
 WORKDIR /m
-COPY models/tadqeeq-models-v1.tar.gz .
-RUN tar -xzf tadqeeq-models-v1.tar.gz && cd tadqeeq-models-v1 && sha256sum -c SHA256SUMS
+COPY models/global-proof-models-v1.tar.gz .
+RUN tar -xzf global-proof-models-v1.tar.gz && cd global-proof-models-v1 && sha256sum -c SHA256SUMS
 
 # ---- 4. serve
 FROM nginx:1.27-alpine
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=site /site/dist /usr/share/nginx/html
 COPY --from=app /src/apps/web/dist /usr/share/nginx/html/app
-COPY --from=models /m/tadqeeq-models-v1/ /usr/share/nginx/html/models/v1/
+COPY --from=models /m/global-proof-models-v1/ /usr/share/nginx/html/models/v1/
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1/healthz || exit 1
