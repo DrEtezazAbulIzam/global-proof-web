@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: global-proof-web
+    container_name: global-proof-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"   # the server's Nginx forwards the domain to this port

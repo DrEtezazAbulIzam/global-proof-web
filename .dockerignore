@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/dist-native
+app/apps/web/android
+app/apps/web/ios
+app/.git
+.git
+**/*.tsbuildinfo
