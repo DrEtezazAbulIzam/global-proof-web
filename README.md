@@ -29,5 +29,5 @@ then update the server (see DEPLOY.md).
 ## Development
 ```bash
 node landing/build.mjs                    # site -> landing/dist
-cd app && npm install && npm run dev -w @tadqeeq/web
+cd app && npm install && npm run dev -w @global-proof/web
 ```
