@@ -189,7 +189,11 @@ header{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,var(--v
 .bar{display:flex;align-items:center;gap:14px;min-height:64px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none;white-space:nowrap}
 .brand img{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.12);padding:2px}
 nav{display:flex;gap:18px;margin-inline-start:auto;align-items:center}nav a{text-decoration:none;opacity:.88;font-weight:500}nav a:hover{opacity:1}
-.langs{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:4px;border-radius:999px}.langs a{padding:4px 10px;border-radius:999px;font-size:.85rem;text-decoration:none}.langs a.on{background:var(--l);color:var(--ink);font-weight:700}
+.lng{position:relative}.lng summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:700;font-size:.9rem;white-space:nowrap}
+.lng summary::-webkit-details-marker{display:none}.lng summary i{font-style:normal;font-size:.7rem;opacity:.8}.lng[open] summary{background:rgba(255,255,255,.22)}
+.lng>div{position:absolute;inset-inline-end:0;top:calc(100% + 8px);background:#fff;border-radius:14px;box-shadow:0 14px 34px -12px rgba(20,17,43,.45);padding:6px;min-width:150px}
+.flag{width:22px;height:15px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex-shrink:0}
+.lng>div a{display:flex;align-items:center;gap:10px;color:var(--ink);padding:8px 12px;border-radius:10px;text-decoration:none;opacity:1;font-weight:500}.lng>div a.on{background:var(--l);font-weight:700}.lng>div a:hover{background:#F3EDF8}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:1.05rem;transition:transform .15s}
 .btn:active{transform:scale(.98)}.btn.lime{background:var(--l);color:var(--ink);box-shadow:0 10px 24px -12px #9AA800}.btn.ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}
 .btn.dark{background:var(--v);color:#fff}
@@ -208,15 +212,15 @@ section{padding:72px 0}h2{font-size:clamp(1.5rem,3.4vw,2.1rem);text-align:center
 .lv{display:flex;gap:14px;align-items:flex-start}.lv .n{flex:0 0 42px;height:42px;border-radius:13px;background:var(--vs);color:var(--v);display:grid;place-items:center;font-weight:800}
 .tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:6px}.tag.i{background:rgba(228,242,58,.6)}.tag.a{background:rgba(112,62,152,.12);color:var(--v)}
 .note{text-align:center;color:var(--mut);max-width:760px;margin:22px auto 0;font-size:.95rem}
-details{background:#fff;border:1.5px solid rgba(112,62,152,.16);border-radius:16px;padding:16px 20px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::after{content:"+";font-size:1.3rem;color:var(--vm)}details[open] summary::after{content:"–"}
-details p{margin:10px 0 0;color:var(--mut)}
+.faq details{background:#fff;border:1.5px solid rgba(112,62,152,.16);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px}.faq summary::after{content:"+";font-size:1.3rem;color:var(--vm)}.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--mut)}
 .final{background:linear-gradient(120deg,var(--vd),var(--v) 50%,var(--vm));color:#fff;border-radius:28px;text-align:center;padding:48px 24px}
 .final h2{margin-bottom:10px}.final p{opacity:.9;margin:0 0 24px}
 footer{padding:36px 0 48px;color:var(--mut);font-size:.95rem}footer .links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}footer p{text-align:center;margin:0}
 .doc{max-width:760px;margin:48px auto;background:#fff;border-radius:22px;padding:32px;border:1.5px solid rgba(112,62,152,.16)}.doc h1{margin-top:0;line-height:1.5}.doc h2{text-align:start;font-size:1.2rem;margin:28px 0 8px}.doc p{color:#3d3548;margin:0}
 @media(max-width:760px){nav .hide-sm{display:none}.hero{padding:48px 0 72px}section{padding:52px 0}.doc{margin:24px 16px;padding:22px}}
-@media(max-width:440px){.bar{gap:8px}.brand{font-size:1rem;gap:6px}.brand img{width:28px;height:28px}.langs a{padding:4px 7px;font-size:.78rem}.wrap{padding-left:12px;padding-right:12px}}
+@media(max-width:440px){.bar{gap:8px}.brand{font-size:1rem;gap:6px}.brand img{width:28px;height:28px}.lng summary{padding:6px 10px;font-size:.82rem}.wrap{padding-left:12px;padding-right:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 `;
 
@@ -235,11 +239,13 @@ function head(L, code, title, desc, path) {
 }
 
 function header(L, code, path) {
-  const langs = Object.entries(LANGS).map(([k, x]) => `<a href="${x.path}${path}" hreflang="${k}" lang="${k}"${k === code ? ' class="on"' : ''}>${x.name}</a>`).join('');
+  const flag = (k) => `<img class="flag" src="/app/flags/${k}.svg" alt="" width="22" height="15">`;
+  const items = Object.entries(LANGS).map(([k, x]) => `<a href="${x.path}${path}" hreflang="${k}" lang="${k}"${k === code ? ' class="on"' : ''}>${flag(k)}${x.name}</a>`).join('');
+  const langs = `<details class="lng"><summary aria-label="Language">${flag(code)}<span>${LANGS[code].name}</span><i>▾</i></summary><div>${items}</div></details>`;
   const home = path ? L.path : '';
   return `<header><div class="wrap bar"><a class="brand" href="${L.path}"><img src="/icon-192.png" alt="">Global-Proof</a>
 <nav><a class="hide-sm" href="${home}#features">${L.nav.features}</a><a class="hide-sm" href="${home}#how">${L.nav.how}</a><a class="hide-sm" href="${home}#faq">${L.nav.faq}</a>
-<span class="langs">${langs}</span></nav></div></header>`;
+${langs}</nav></div></header>`;
 }
 
 function footer(L) {
@@ -266,12 +272,12 @@ ${L.steps.map(([t, p], i) => `<div class="card ac step"><div class="n">${i + 1}<
 <section id="levels" style="padding-top:0"><div class="wrap"><h2>${L.levelsTitle}</h2><div class="grid">
 ${L.levels.map(([t, p, tag], i) => `<div class="card lv"><div class="n">${i + 1}</div><div><h3>${esc(t)}</h3><p>${esc(p)}</p><span class="tag ${i < 2 ? 'i' : 'a'}">${esc(tag)}</span></div></div>`).join('')}
 </div><p class="note">${esc(L.levelsNote)}</p></div></section>
-<section id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px"><h2>${L.faqTitle}</h2>
+<section id="faq" class="faq" style="padding-top:0"><div class="wrap" style="max-width:820px"><h2>${L.faqTitle}</h2>
 ${L.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="final"><h2>${L.ctaTitle}</h2><p>${esc(L.ctaText)}</p><a class="btn lime" href="/app/#/signup">${L.hero.cta}</a></div></div></section>
 </main>
-<script type="application/ld+json">${JSON.stringify(ld)}</script><script type="application/ld+json">${JSON.stringify(faqLd)}</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('details.lng[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})})</script><script type="application/ld+json">${JSON.stringify(ld)}</script><script type="application/ld+json">${JSON.stringify(faqLd)}</script>
 ` + footer(L);
 }
 
