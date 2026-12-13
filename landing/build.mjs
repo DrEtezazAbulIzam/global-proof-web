@@ -186,7 +186,7 @@ const CSS = `
 background:radial-gradient(900px 500px at 0% -10%,rgba(187,151,216,.45),transparent 60%),radial-gradient(700px 420px at 100% 0%,rgba(228,242,58,.25),transparent 60%),linear-gradient(180deg,#F7F3FB,#fff 70%)}
 a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,var(--vd),var(--v) 45%,var(--vm));border-bottom:3px solid var(--l);color:#fff}
-.bar{display:flex;align-items:center;gap:14px;min-height:64px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none}
+.bar{display:flex;align-items:center;gap:14px;min-height:64px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none;white-space:nowrap}
 .brand img{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.12);padding:2px}
 nav{display:flex;gap:18px;margin-inline-start:auto;align-items:center}nav a{text-decoration:none;opacity:.88;font-weight:500}nav a:hover{opacity:1}
 .langs{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:4px;border-radius:999px}.langs a{padding:4px 10px;border-radius:999px;font-size:.85rem;text-decoration:none}.langs a.on{background:var(--l);color:var(--ink);font-weight:700}
@@ -216,6 +216,7 @@ details p{margin:10px 0 0;color:var(--mut)}
 footer{padding:36px 0 48px;color:var(--mut);font-size:.95rem}footer .links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}footer p{text-align:center;margin:0}
 .doc{max-width:760px;margin:48px auto;background:#fff;border-radius:22px;padding:32px;border:1.5px solid rgba(112,62,152,.16)}.doc h1{margin-top:0;line-height:1.5}.doc h2{text-align:start;font-size:1.2rem;margin:28px 0 8px}.doc p{color:#3d3548;margin:0}
 @media(max-width:760px){nav .hide-sm{display:none}.hero{padding:48px 0 72px}section{padding:52px 0}.doc{margin:24px 16px;padding:22px}}
+@media(max-width:440px){.bar{gap:8px}.brand{font-size:1rem;gap:6px}.brand img{width:28px;height:28px}.langs a{padding:4px 7px;font-size:.78rem}.wrap{padding-left:12px;padding-right:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 `;
 
