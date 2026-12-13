@@ -18,21 +18,8 @@ curl -I http://127.0.0.1:8081/models/v1/gector-roberta-base-5k/model.int8.onnx  
 ```
 
 ## Domain (server Nginx)
-`tadqeeq.elcdt.com`, HTTPS:
-```nginx
-server {
-    server_name tadqeeq.elcdt.com;
-    client_max_body_size 2m;
-    # listen 443 ssl; ssl_certificate ... (certbot --nginx -d tadqeeq.elcdt.com)
-
-    location /api/    { proxy_pass http://127.0.0.1:8000/; proxy_set_header Host $host;
-                        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; proxy_set_header X-Forwarded-Proto $scheme;
-                        proxy_read_timeout 120s; }
-    location /verify/ { proxy_pass http://127.0.0.1:8000/verify/; proxy_set_header Host $host;
-                        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; proxy_set_header X-Forwarded-Proto $scheme; }
-    location /        { proxy_pass http://127.0.0.1:8081; proxy_set_header Host $host; }
-}
-```
+Set up once from **global-proof-api**: `deploy/nginx/global-proof.conf` (steps 1–2 of its `DEPLOY.md`).
+The main domain sends `/api/` and `/verify/` to the API and everything else to this container (port 8081).
 
 ## Updating
 ```bash
