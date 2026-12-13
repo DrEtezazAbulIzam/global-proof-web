@@ -250,7 +250,7 @@ ${langs}</nav></div></header>`;
 }
 
 function footer(L) {
-  return `<footer><div class="wrap"><div class="links"><a href="${L.path}privacy.html">${L.footer.privacy}</a><a href="${L.path}terms.html">${L.footer.terms}</a><a href="${L.path}licenses.html">${L.footer.licenses}</a>
+  return `<footer><div class="wrap"><div class="links"><a href="${L.path}privacy.html">${L.footer.privacy}</a><a href="${L.path}terms.html">${L.footer.terms}</a>
 <a href="/app/#/standards">${L.footer.standards}</a><a href="https://wa.me/${WHATSAPP}" rel="noopener">${L.footer.support}</a></div><p>© ${YEAR} Global-Proof</p></div></footer></body></html>`;
 }
 
@@ -322,7 +322,8 @@ function licensesPage(code) {
   const L = LANGS[code], T = LIC[code];
   const lic = (x) => (x === 'weights' ? T.weights : x === 'ref' ? T.ref : x);
   const rows = THIRD_PARTY.map(([n, u, l, url]) => `<tr><td><a href="${url}" rel="noopener" dir="ltr">${esc(n)}</a></td><td>${esc(T.use[u])}</td><td>${esc(lic(l))}</td></tr>`).join('');
-  return head(L, code, `${T.title} — Global-Proof`, T.intro, 'licenses.html') + header(L, code, 'licenses.html') + `
+  // opened from the app's About screen only: not linked from the site and kept out of search engines
+  return head(L, code, `${T.title} — Global-Proof`, T.intro, 'licenses.html').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">') + header(L, code, 'licenses.html') + `
 <main><article class="doc"><h1>${T.title}</h1><p>${esc(T.intro)}</p>
 <div style="overflow-x:auto"><table class="lic"><thead><tr>${T.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
 </article></main>` + footer(L);
@@ -350,7 +351,7 @@ for (const code of Object.keys(LANGS)) {
   writeFileSync(join(dir, 'privacy.html'), docPage(code, 'privacy'));
   writeFileSync(join(dir, 'terms.html'), docPage(code, 'terms'));
   writeFileSync(join(dir, 'licenses.html'), licensesPage(code));
-  urls.push(LANGS[code].path, `${LANGS[code].path}privacy.html`, `${LANGS[code].path}terms.html`, `${LANGS[code].path}licenses.html`);
+  urls.push(LANGS[code].path, `${LANGS[code].path}privacy.html`, `${LANGS[code].path}terms.html`);
 }
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
