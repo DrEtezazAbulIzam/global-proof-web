@@ -43,7 +43,7 @@ const LANGS = {
       ['هل تدعم الملفات الممسوحة ضوئياً؟', 'يُدقَّق النص الموجود في الملف. والصفحات التي هي صور فقط يُشار إليها في النتيجة والتقرير.'],
     ],
     ctaTitle: 'جاهز للتدقيق؟', ctaText: 'إنشاء حساب يستغرق دقيقة، والتوقيع يُحفظ لجميع التقارير.',
-    footer: { privacy: 'سياسة الخصوصية', terms: 'شروط الاستخدام', support: 'الدعم عبر واتساب', standards: 'المعايير المعتمدة' },
+    footer: { privacy: 'سياسة الخصوصية', terms: 'شروط الاستخدام', licenses: 'التراخيص', support: 'الدعم عبر واتساب', standards: 'المعايير المعتمدة' },
     privacy: {
       title: 'سياسة الخصوصية', updated: 'آخر تحديث', sections: [
         ['البيانات التي تُحفظ', 'الاسم والبريد الإلكتروني وكلمة المرور (مشفّرة) والتوقيع الإلكتروني عند إضافته، وأسماء الأجهزة المسجّلة الدخول.'],
@@ -95,7 +95,7 @@ const LANGS = {
       ['Are scanned files supported?', 'The text in the file is checked. Pages that are only images are listed in the result and the report.'],
     ],
     ctaTitle: 'Ready to proofread?', ctaText: 'Creating an account takes a minute, and the signature is kept for all reports.',
-    footer: { privacy: 'Privacy policy', terms: 'Terms of use', support: 'Support on WhatsApp', standards: 'Standards used' },
+    footer: { privacy: 'Privacy policy', terms: 'Terms of use', licenses: 'Licences', support: 'Support on WhatsApp', standards: 'Standards used' },
     privacy: {
       title: 'Privacy policy', updated: 'Last updated', sections: [
         ['Data kept', 'Name, email, password (hashed), the e-signature once added, and the names of signed-in devices.'],
@@ -147,7 +147,7 @@ const LANGS = {
       ['Taranmış dosyalar destekleniyor mu?', 'Dosyadaki metin denetlenir. Yalnızca görüntüden oluşan sayfalar sonuçta ve raporda belirtilir.'],
     ],
     ctaTitle: 'Denetime hazır mısınız?', ctaText: 'Hesap oluşturmak bir dakika sürer; imza tüm raporlar için saklanır.',
-    footer: { privacy: 'Gizlilik politikası', terms: 'Kullanım koşulları', support: 'WhatsApp destek', standards: 'Kullanılan standartlar' },
+    footer: { privacy: 'Gizlilik politikası', terms: 'Kullanım koşulları', licenses: 'Lisanslar', support: 'WhatsApp destek', standards: 'Kullanılan standartlar' },
     privacy: {
       title: 'Gizlilik politikası', updated: 'Son güncelleme', sections: [
         ['Saklanan veriler', 'Ad, e-posta, parola (şifrelenmiş), eklendiğinde e-imza ve oturum açık cihazların adları.'],
@@ -212,6 +212,7 @@ section{padding:72px 0}h2{font-size:clamp(1.5rem,3.4vw,2.1rem);text-align:center
 .lv{display:flex;gap:14px;align-items:flex-start}.lv .n{flex:0 0 42px;height:42px;border-radius:13px;background:var(--vs);color:var(--v);display:grid;place-items:center;font-weight:800}
 .tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:6px}.tag.i{background:rgba(228,242,58,.6)}.tag.a{background:rgba(112,62,152,.12);color:var(--v)}
 .note{text-align:center;color:var(--mut);max-width:760px;margin:22px auto 0;font-size:.95rem}
+.lic{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:12px}.lic th,.lic td{text-align:start;padding:10px 12px;border-bottom:1px solid rgba(112,62,152,.14);vertical-align:top}.lic th{background:var(--v);color:#fff;font-weight:700}.lic a{color:var(--v);font-weight:700}
 .faq details{background:#fff;border:1.5px solid rgba(112,62,152,.16);border-radius:16px;padding:16px 20px;margin-bottom:12px}
 .faq summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px}.faq summary::after{content:"+";font-size:1.3rem;color:var(--vm)}.faq details[open] summary::after{content:"–"}
 .faq details p{margin:10px 0 0;color:var(--mut)}
@@ -249,7 +250,7 @@ ${langs}</nav></div></header>`;
 }
 
 function footer(L) {
-  return `<footer><div class="wrap"><div class="links"><a href="${L.path}privacy.html">${L.footer.privacy}</a><a href="${L.path}terms.html">${L.footer.terms}</a>
+  return `<footer><div class="wrap"><div class="links"><a href="${L.path}privacy.html">${L.footer.privacy}</a><a href="${L.path}terms.html">${L.footer.terms}</a><a href="${L.path}licenses.html">${L.footer.licenses}</a>
 <a href="/app/#/standards">${L.footer.standards}</a><a href="https://wa.me/${WHATSAPP}" rel="noopener">${L.footer.support}</a></div><p>© ${YEAR} Global-Proof</p></div></footer></body></html>`;
 }
 
@@ -281,6 +282,52 @@ ${L.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
 ` + footer(L);
 }
 
+// Software, models, fonts and standards used by Global-Proof, with their licences
+const THIRD_PARTY = [
+  ['Harper', 'checks', 'Apache-2.0', 'https://github.com/Automattic/harper'],
+  ['GECToR (code)', 'checks', 'MIT', 'https://github.com/gotutiyan/gector'],
+  ['GECToR verb dictionary', 'checks', 'Apache-2.0', 'https://github.com/grammarly/gector'],
+  ['GECToR RoBERTa-base weights', 'checks', 'weights', 'https://huggingface.co/gotutiyan/gector-roberta-base-5k'],
+  ['ONNX Runtime Web', 'checks', 'MIT', 'https://github.com/microsoft/onnxruntime'],
+  ['Qwen2.5-7B-Instruct', 'ai', 'Apache-2.0', 'https://huggingface.co/Qwen/Qwen2.5-7B-Instruct'],
+  ['llama.cpp', 'ai', 'MIT', 'https://github.com/ggml-org/llama.cpp'],
+  ['PDF.js', 'pdf', 'Apache-2.0', 'https://github.com/mozilla/pdf.js'],
+  ['docx', 'export', 'MIT', 'https://github.com/dolanmiu/docx'],
+  ['node-qrcode', 'export', 'MIT', 'https://github.com/soldair/node-qrcode'],
+  ['React', 'ui', 'MIT', 'https://github.com/facebook/react'],
+  ['Material UI', 'ui', 'MIT', 'https://github.com/mui/material-ui'],
+  ['Emotion', 'ui', 'MIT', 'https://github.com/emotion-js/emotion'],
+  ['Capacitor', 'ui', 'MIT', 'https://github.com/ionic-team/capacitor'],
+  ['Vite, Workbox', 'ui', 'MIT', 'https://github.com/vitejs/vite'],
+  ['Tajawal', 'font', 'SIL OFL 1.1', 'https://github.com/googlefonts/tajawal'],
+  ['Inter', 'font', 'SIL OFL 1.1', 'https://github.com/rsms/inter'],
+  ['FastAPI, Pydantic, SQLAlchemy', 'server', 'MIT', 'https://github.com/fastapi/fastapi'],
+  ['PostgreSQL', 'server', 'PostgreSQL Licence', 'https://www.postgresql.org/about/licence/'],
+  ['MQM (Multidimensional Quality Metrics)', 'std', 'CC BY 4.0', 'https://themqm.org/'],
+  ['Editors Canada, Professional Editorial Standards', 'std', 'ref', 'https://www.editors.ca/'],
+];
+const LIC = {
+  ar: { title: 'تراخيص البرامج والمعايير', intro: 'يستخدم Global-Proof البرامج والنماذج والخطوط والمعايير الآتية، وتُستخدم جميعها وفق تراخيصها. والشكر لأصحابها.',
+    cols: ['المكوّن', 'الاستخدام', 'الترخيص'], use: { checks: 'التدقيق على الجهاز', ai: 'التحليل المتقدم على الخادم', pdf: 'قراءة ملفات PDF', export: 'تصدير التقرير', ui: 'الواجهة والتطبيقات', font: 'الخط', server: 'الخادم', std: 'المعايير' },
+    weights: 'مستخدمة بإذن صاحبها', ref: 'مرجع للمعايير فقط، دون ادّعاء اعتماد' },
+  en: { title: 'Software and standards licences', intro: 'Global-Proof uses the following software, models, fonts and standards, each under its own licence. Thanks to their authors.',
+    cols: ['Component', 'Used for', 'Licence'], use: { checks: 'On-device checking', ai: 'Advanced analysis on the server', pdf: 'Reading PDF files', export: 'Report export', ui: 'Interface and apps', font: 'Font', server: 'Server', std: 'Standards' },
+    weights: 'used with the author’s permission', ref: 'referenced only; no endorsement implied' },
+  tr: { title: 'Yazılım ve standart lisansları', intro: 'Global-Proof aşağıdaki yazılımları, modelleri, yazı tiplerini ve standartları kendi lisanslarına uygun olarak kullanır. Yazarlarına teşekkür ederiz.',
+    cols: ['Bileşen', 'Kullanım', 'Lisans'], use: { checks: 'Cihazda denetim', ai: 'Sunucuda gelişmiş analiz', pdf: 'PDF dosyalarını okuma', export: 'Rapor dışa aktarma', ui: 'Arayüz ve uygulamalar', font: 'Yazı tipi', server: 'Sunucu', std: 'Standartlar' },
+    weights: 'sahibinin izniyle kullanılmaktadır', ref: 'yalnızca başvuru; onay anlamına gelmez' },
+};
+
+function licensesPage(code) {
+  const L = LANGS[code], T = LIC[code];
+  const lic = (x) => (x === 'weights' ? T.weights : x === 'ref' ? T.ref : x);
+  const rows = THIRD_PARTY.map(([n, u, l, url]) => `<tr><td><a href="${url}" rel="noopener" dir="ltr">${esc(n)}</a></td><td>${esc(T.use[u])}</td><td>${esc(lic(l))}</td></tr>`).join('');
+  return head(L, code, `${T.title} — Global-Proof`, T.intro, 'licenses.html') + header(L, code, 'licenses.html') + `
+<main><article class="doc"><h1>${T.title}</h1><p>${esc(T.intro)}</p>
+<div style="overflow-x:auto"><table class="lic"><thead><tr>${T.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+</article></main>` + footer(L);
+}
+
 function docPage(code, kind) {
   const L = LANGS[code];
   const d = L[kind];
@@ -302,7 +349,8 @@ for (const code of Object.keys(LANGS)) {
   writeFileSync(join(dir, 'index.html'), landing(code));
   writeFileSync(join(dir, 'privacy.html'), docPage(code, 'privacy'));
   writeFileSync(join(dir, 'terms.html'), docPage(code, 'terms'));
-  urls.push(LANGS[code].path, `${LANGS[code].path}privacy.html`, `${LANGS[code].path}terms.html`);
+  writeFileSync(join(dir, 'licenses.html'), licensesPage(code));
+  urls.push(LANGS[code].path, `${LANGS[code].path}privacy.html`, `${LANGS[code].path}terms.html`, `${LANGS[code].path}licenses.html`);
 }
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
