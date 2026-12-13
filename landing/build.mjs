@@ -50,7 +50,7 @@ const LANGS = {
         ['الملفات والنصوص', 'يُدقَّق الملف في المستويين 1 و2 على الجهاز نفسه ولا يُرفع. وفي المستويين 3 و4 يُرسَل نص الملف فقط إلى خوادم «Global-Proof» الخاصة، ويُحذف فور انتهاء التحليل، ولا يُستخدم لتدريب أي نموذج.'],
         ['التقارير', 'عند حفظ التقرير تُسجَّل بياناته الوصفية فقط: الرقم المرجعي واسم الملف وبصمته الرقمية وعدد الصفحات والكلمات والدرجة واسم المدقق والتاريخ، لتمكين التحقق منه. ولا يُحفظ محتوى الملف.'],
         ['المشاركة', 'لا تُباع البيانات ولا تُشارك مع أي جهة. وتعرض صفحة التحقق العامة بيانات التقرير الوصفية فقط لمن يملك رقمه المرجعي.'],
-        ['الحذف', 'يمكن سحب أي تقرير من سجل التقارير. ويمكن حذف الحساب من صفحة الحساب، فيتوقف تسجيل الدخول على كل الأجهزة، وتبقى بيانات الحساب والتقارير المسجّلة محفوظة لدى «Global-Proof» حتى تبقى التقارير الصادرة قابلة للتحقق منها، ويُعاد فتح الحساب عند التسجيل بالبريد الإلكتروني نفسه. ولطلب محو البيانات نهائياً يُرجى التواصل عبر صفحة الدعم.'],
+        ['الحذف', 'يمكن سحب أي تقرير من سجل التقارير. ويمكن حذف الحساب من صفحة الحساب، فيتوقف تسجيل الدخول على كل الأجهزة، وتبقى بيانات الحساب والتقارير المسجّلة محفوظة لدى «Global-Proof» حتى تبقى التقارير الصادرة قابلة للتحقق منها، ويُعاد فتح الحساب عند التسجيل بالبريد الإلكتروني نفسه.'],
       ],
     },
     terms: {
@@ -102,7 +102,7 @@ const LANGS = {
         ['Files and text', 'For levels 1 and 2 the file is checked on the device itself and is not uploaded. For levels 3 and 4 only the text is sent to Global-Proof\'s own servers; it is deleted as soon as the analysis ends and is never used to train any model.'],
         ['Reports', 'When a report is saved only its metadata is registered: reference, file name and fingerprint, pages, words, score, reviewer and date, so it can be verified. The content of the file is never stored.'],
         ['Sharing', 'Data is not sold or shared. The public verification page shows a report\'s metadata only to someone who has its reference number.'],
-        ['Deletion', 'Any report can be withdrawn from the report history. The account can be deleted from the account page: sign-in stops on every device, while the account details and registered reports are kept by Global-Proof so that issued reports stay verifiable; registering again with the same email re-opens the account. To have the data erased permanently, please contact support.'],
+        ['Deletion', 'Any report can be withdrawn from the report history. The account can be deleted from the account page: sign-in stops on every device, while the account details and registered reports are kept by Global-Proof so that issued reports stay verifiable; registering again with the same email re-opens the account.'],
       ],
     },
     terms: {
@@ -154,7 +154,7 @@ const LANGS = {
         ['Dosyalar ve metin', '1. ve 2. düzeylerde dosya cihazın kendisinde denetlenir ve yüklenmez. 3. ve 4. düzeylerde yalnızca metin Global-Proof\'in kendi sunucularına gönderilir; analiz biter bitmez silinir ve hiçbir modelin eğitiminde kullanılmaz.'],
         ['Raporlar', 'Rapor kaydedildiğinde doğrulanabilmesi için yalnızca üst verileri kaydedilir: referans, dosya adı ve parmak izi, sayfa, kelime, puan, denetçi ve tarih. Dosyanın içeriği saklanmaz.'],
         ['Paylaşım', 'Veriler satılmaz veya paylaşılmaz. Herkese açık doğrulama sayfası, bir raporun üst verilerini yalnızca referans numarasına sahip olana gösterir.'],
-        ['Silme', 'Her rapor rapor geçmişinden geri çekilebilir. Hesap, hesap sayfasından silinebilir: tüm cihazlarda oturum kapanır; düzenlenmiş raporlar doğrulanabilir kalsın diye hesap bilgileri ve kayıtlı raporlar Global-Proof tarafından saklanır ve aynı e-postayla yeniden kayıt olunduğunda hesap yeniden açılır. Verilerin kalıcı olarak silinmesi için lütfen destekle iletişime geçin.'],
+        ['Silme', 'Her rapor rapor geçmişinden geri çekilebilir. Hesap, hesap sayfasından silinebilir: tüm cihazlarda oturum kapanır; düzenlenmiş raporlar doğrulanabilir kalsın diye hesap bilgileri ve kayıtlı raporlar Global-Proof tarafından saklanır ve aynı e-postayla yeniden kayıt olunduğunda hesap yeniden açılır.'],
       ],
     },
     terms: {
