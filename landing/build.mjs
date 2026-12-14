@@ -204,7 +204,7 @@ nav{display:flex;gap:18px;margin-inline-start:auto;align-items:center}nav a{text
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 section{padding:72px 0}h2{font-size:clamp(1.5rem,3.4vw,2.1rem);text-align:center;margin:0 0 36px;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:#fff;border:1.5px solid #CDBFDD;border-radius:20px;padding:24px;box-shadow:0 18px 40px -26px rgba(49,27,66,.4);position:relative;overflow:hidden}
+.card{background:#fff;border:1.5px solid #B8A3CF;border-radius:20px;padding:24px;box-shadow:0 18px 40px -26px rgba(49,27,66,.4);position:relative;overflow:hidden}
 .card.ac::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:linear-gradient(90deg,var(--v),var(--vm) 55%,var(--l))}
 .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--l);color:var(--v);margin-bottom:12px}
 .card h3{margin:0 0 6px;font-size:1.15rem}.card p{margin:0;color:var(--mut)}
@@ -212,7 +212,7 @@ section{padding:72px 0}h2{font-size:clamp(1.5rem,3.4vw,2.1rem);text-align:center
 .lv{display:flex;gap:14px;align-items:flex-start}.lv .n{flex:0 0 42px;height:42px;border-radius:13px;background:var(--vs);color:var(--v);display:grid;place-items:center;font-weight:800}
 .tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:6px}.tag.i{background:rgba(228,242,58,.6)}.tag.a{background:rgba(112,62,152,.12);color:var(--v)}
 .note{text-align:center;color:var(--mut);max-width:760px;margin:22px auto 0;font-size:.95rem}
-.faq details{background:#fff;border:1.5px solid #CDBFDD;border-radius:16px;padding:16px 20px;margin-bottom:12px}
+.faq details{background:#fff;border:1.5px solid #B8A3CF;border-radius:16px;padding:16px 20px;margin-bottom:12px}
 .faq summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px}.faq summary::after{content:"+";font-size:1.3rem;color:var(--vm)}.faq details[open] summary::after{content:"–"}
 .faq details p{margin:10px 0 0;color:var(--mut)}
 .final{background:linear-gradient(120deg,var(--vd),var(--v) 50%,var(--vm));color:#fff;border-radius:28px;text-align:center;padding:48px 24px}
